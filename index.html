@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario Completo de Compra/Venta - Bienes Raíces</title>
+  <style>
+  /* Tipografía y reset */
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #000; /* Fondo negro */
+    color: #eee;
+  }
+
+  /* Fondo hero */
+  .hero-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(0.3) blur(2px);
+  }
+
+  /* Contenedor del formulario */
+  .container {
+    max-width: 950px;
+    margin: 60px auto;
+    padding: 40px 30px;
+    background-color: rgba(20,20,20,0.95); /* Negro semi-transparente */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    border-radius: 12px;
+    border-top: none; /* Quitamos línea azul */
+  }
+
+  h1 {
+    text-align: center;
+    color: #FFD700; /* Dorado */
+    margin-bottom: 40px;
+    font-size: 32px;
+  }
+
+  h2 {
+    color: #FFD700; /* Dorado */
+    font-size: 22px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #555; /* Línea gris suave */
+    padding-bottom: 8px;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #ccc;
+  }
+
+  input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="date"], textarea {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    box-sizing: border-box;
+    background-color: #111; /* Fondo de los inputs */
+    color: #fff;
+    transition: 0.3s;
+  }
+
+  input:focus, textarea:focus {
+    border-color: #FFD700; /* Dorado al enfocar */
+    box-shadow: 0 0 8px rgba(255,215,0,0.3);
+    outline: none;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+
+  .form-row {
+    display: flex;
+    gap: 20px;
+  }
+
+  .form-row .form-group {
+    flex: 1;
+  }
+
+  /* Botones */
+  .submit-container {
+    text-align: center;
+    margin-top: 35px;
+  }
+
+  .btn-submit {
+    background-color: #fff; /* Botones blancos */
+    color: #000; 
+    border: 2px solid #FFD700; /* Borde dorado */
+    padding: 14px 38px;
+    font-size: 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    margin: 10px;
+    transition: transform 0.2s, box-shadow 0.3s, background-color 0.3s, color 0.3s;
+  }
+
+  .btn-submit:hover {
+    background-color: #FFD700; /* Dorado al hover */
+    color: #000;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255,215,0,0.5);
+  }
+
+  /* Responsive */
+  @media (max-width: 700px) {
+    .form-row { flex-direction: column; gap: 10px; }
+    .container { padding: 25px; margin: 40px 15px; }
+    h1 { font-size: 28px; }
+  }
+</style>
+
+</head>
+<body>
+
+  <!-- Imagen de fondo -->
+  <img src="img/fondo_formulario.jpeg" alt="Fondo" class="hero-bg">
+
+  <div class="container">
+    <h1>Formulario de Compra y Venta de Propiedades</h1>
+
+    <form id="propertyForm">
+      <!-- Secciones del formulario (Promotor, Comprador, Propiedad) se mantienen idénticas -->
+      <!-- Sección 1: Datos del Promotor -->
+      <div class="form-section">
+        <h2>1. Datos del Promotor</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre_promotor">Nombre(s):</label>
+            <input type="text" id="nombre_promotor" name="nombre_promotor" required>
+          </div>
+          <div class="form-group">
+            <label for="apellido_paterno_promotor">Apellido Paterno:</label>
+            <input type="text" id="apellido_paterno_promotor" name="apellido_paterno_promotor" required>
+          </div>
+          <div class="form-group">
+            <label for="apellido_materno_promotor">Apellido Materno:</label>
+            <input type="text" id="apellido_materno_promotor" name="apellido_materno_promotor" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dni_promotor">DNI/NIE:</label>
+            <input type="text" id="dni_promotor" name="dni_promotor" required>
+          </div>
+          <div class="form-group">
+            <label for="telefono_promotor">Teléfono:</label>
+            <input type="tel" id="telefono_promotor" name="telefono_promotor" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="empresa_promotor">Empresa:</label>
+          <input type="text" id="empresa_promotor" name="empresa_promotor">
+        </div>
+        <div class="form-group">
+          <label for="email_promotor">Email:</label>
+          <input type="email" id="email_promotor" name="email_promotor" required>
+        </div>
+        <div class="form-group">
+          <label for="licencia_promotor">Licencia/Nº Colegiado:</label>
+          <input type="text" id="licencia_promotor" name="licencia_promotor">
+        </div>
+      </div>
+
+      <!-- Sección 2: Datos del Comprador -->
+      <div class="form-section">
+        <h2>2. Datos del Comprador/Interesado</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre_comprador">Nombre(s):</label>
+            <input type="text" id="nombre_comprador" name="nombre_comprador" required>
+          </div>
+          <div class="form-group">
+            <label for="apellido_paterno_comprador">Apellido Paterno:</label>
+            <input type="text" id="apellido_paterno_comprador" name="apellido_paterno_comprador" required>
+          </div>
+          <div class="form-group">
+            <label for="apellido_materno_comprador">Apellido Materno:</label>
+            <input type="text" id="apellido_materno_comprador" name="apellido_materno_comprador" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dni_comprador">DNI/NIE:</label>
+            <input type="text" id="dni_comprador" name="dni_comprador" required>
+          </div>
+          <div class="form-group">
+            <label for="telefono_comprador">Teléfono:</label>
+            <input type="tel" id="telefono_comprador" name="telefono_comprador" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="direccion_comprador">Dirección:</label>
+          <input type="text" id="direccion_comprador" name="direccion_comprador" required>
+        </div>
+        <div class="form-group">
+          <label for="email_comprador">Email:</label>
+          <input type="email" id="email_comprador" name="email_comprador" required>
+        </div>
+        <div class="form-group">
+          <label for="observaciones_comprador">Observaciones:</label>
+          <textarea id="observaciones_comprador" name="observaciones_comprador"></textarea>
+        </div>
+      </div>
+
+      <!-- Sección 3: Información de la Propiedad -->
+      <div class="form-section">
+        <h2>3. Información de la Propiedad</h2>
+        <div class="form-group">
+          <label for="tipo_operacion">Tipo de Operación:</label>
+          <input type="text" id="tipo_operacion" name="tipo_operacion" required>
+        </div>
+        <div class="form-group">
+          <label for="fecha_operacion">Fecha de Operación:</label>
+          <input type="date" id="fecha_operacion" name="fecha_operacion" required>
+        </div>
+        <div class="form-group">
+          <label for="direccion">Dirección Completa:</label>
+          <input type="text" id="direccion" name="direccion" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tipo_propiedad">Tipo de Propiedad:</label>
+            <input type="text" id="tipo_propiedad" name="tipo_propiedad" required>
+          </div>
+          <div class="form-group">
+            <label for="metros_cuadrados">Metros Cuadrados:</label>
+            <input type="number" id="metros_cuadrados" name="metros_cuadrados" min="0" step="0.1" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="habitaciones">Número de Habitaciones:</label>
+            <input type="number" id="habitaciones" name="habitaciones" min="0" required>
+          </div>
+          <div class="form-group">
+            <label for="banos">Número de Baños:</label>
+            <input type="number" id="banos" name="banos" min="0" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="precio">Precio:</label>
+          <input type="number" id="precio" name="precio" min="0" step="0.01" required>
+        </div>
+        <div class="form-group">
+          <label for="descripcion">Descripción de la Propiedad:</label>
+          <textarea id="descripcion" name="descripcion" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="caracteristicas">Características Especiales:</label>
+          <textarea id="caracteristicas" name="caracteristicas"></textarea>
+        </div>
+      </div>
+
+      <!-- Botones al final -->
+      <div class="submit-container">
+        <button type="button" class="btn-submit" data-target="promotor">Guardar Promotor</button>
+        <button type="button" class="btn-submit" data-target="comprador">Guardar Comprador</button>
+        <button type="button" class="btn-submit" data-target="propiedad">Guardar Propiedad</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function guardarDatos(url) {
+      const formData = new FormData(document.getElementById('propertyForm'));
+      fetch(url, { method: 'POST', body: formData })
+        .then(response => response.text())
+        .then(data => alert(data))
+        .catch(() => alert('Error al guardar datos.'));
+    }
+
+    document.querySelectorAll('.btn-submit').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-target');
+        if(target === 'promotor') guardarDatos('guardar_promotor.php');
+        if(target === 'comprador') guardarDatos('guardar_comprador.php');
+        if(target === 'propiedad') guardarDatos('guardar_propiedad.php');
+      });
+    });
+  </script>
+
+</body>
+</html>
+
